@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q01SDK · Your first project</title>
+<style>
+:root{--ink:#17243a;--muted:#60718a;--blue:#2456d7;--green:#47e0ae;--line:#e1e7f1;--bg:#f4f7fc;--dark:#121b2c;--panel:#1c2940}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,a,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #70a5ff;outline-offset:3px}
+.top{height:68px;padding:0 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:white}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.03em}
+.logo{background:#1b398c;color:white;border-radius:10px;padding:7px 10px;font-weight:900;font-size:23px;line-height:1}
+.crumb{color:var(--muted);font-size:13px;font-weight:500}
+.tag{border:1px solid #d5e0f6;background:#eef4ff;color:#3155a2;padding:5px 10px;font-size:12px;border-radius:99px;font-weight:650}
+.intro{max-width:1510px;margin:auto;padding:30px 32px 18px;display:flex;align-items:end;justify-content:space-between;gap:16px}
+.intro h1{font-size:clamp(28px,3vw,42px);line-height:1.13;letter-spacing:-.05em;margin:0 0 7px}
+.intro p{margin:0;color:var(--muted);max-width:650px}
+.layout{max-width:1510px;margin:auto;padding:0 32px 32px;display:grid;grid-template-columns:255px minmax(0,1fr);gap:18px}
+.rail,.workspace{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px #162b5710}
+.rail{padding:18px 12px;align-self:start}
+.rail h2{font-size:12px;text-transform:uppercase;letter-spacing:1.3px;margin:0 10px 12px;color:var(--muted)}
+.rail button{border:0;background:transparent;display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:11px 9px;border-radius:9px;color:#40516e;font-weight:600;line-height:1.25;font-size:13px;margin:2px 0}
+.rail button:hover{background:#f2f5fc}
+.rail button.active{background:#e8efff;color:#1746bc}
+.num{width:24px;height:24px;border-radius:50%;background:#eef1f7;display:grid;place-items:center;flex:none;font-size:11px}
+.active .num{background:#2456d7;color:#fff}
+.done .num{background:#d9f7e9;color:#137a55}
+.track{height:5px;background:#edf0f7;border-radius:10px;overflow:hidden;margin:16px 10px 6px}
+.track div{height:100%;background:#2456d7;border-radius:10px;transition:width .25s}
+.rail small{display:block;color:var(--muted);margin:0 10px}
+.workspace{overflow:hidden}
+.stephead{padding:19px 22px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.stephead h2{margin:2px 0 0;font-size:23px;letter-spacing:-.035em;line-height:1.15}
+.eyebrow{font-size:11px;font-weight:750;color:#4164bd;text-transform:uppercase;letter-spacing:1px}
+.desktop{background:radial-gradient(ellipse at 20% 5%,#2c5271 0%,#1d304b 48%,#102136 100%);padding:11px 14px 14px;color:#e8f0fa;min-height:475px}
+.deskbar{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#c5d6e8;padding:1px 5px 10px;gap:10px}
+.deskbar strong{color:white;font-size:12px}
+.live{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8aa2ba;margin-right:5px}
+.live.on{background:var(--green);box-shadow:0 0 10px #47e0ae}
+.windows{display:grid;grid-template-columns:1.07fr .93fr;grid-template-rows:230px 190px;gap:10px}
+.win{background:#172337;border:1px solid #53718d80;border-radius:9px;min-width:0;overflow:hidden;box-shadow:0 7px 20px #0004;transition:border-color .25s,opacity .25s;display:flex;flex-direction:column}
+.win.focus{border-color:#71b4ff;box-shadow:0 0 0 2px #609efd35,0 7px 20px #0004}
+.winbar{height:31px;flex:none;display:flex;align-items:center;padding:0 10px;gap:9px;background:#26374f;color:#bccbe1;font-size:11px}
+.winbar b{color:#ebf3ff;font-weight:650;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dots{display:flex;gap:4px}
+.dots span{width:7px;height:7px;border-radius:50%;background:#6d849e}
+.dots span:first-child{background:#d98183}
+.dots span:nth-child(2){background:#d7b76d}
+.dots span:nth-child(3){background:#68b99d}
+.editbody{display:grid;grid-template-columns:40% 60%;min-height:0;flex:1}
+.tree{background:#1c2a40;border-right:1px solid #33425a;padding:11px 8px;font:10px/1.65 ui-monospace,monospace;overflow:auto;white-space:pre}
+.tree .selected{color:#86c7ff;background:#234162}
+.codebox{overflow:auto;min-width:0;background:#131e30}
+.tab{font-size:10px;padding:7px 9px;border-bottom:1px solid #31425e;color:#a8bedb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.source{font:11px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;margin:0;padding:10px;color:#b8d5f3;white-space:pre;overflow:auto}
+.browser{background:#f5f7fb;color:#21314d}
+.browser .winbar{background:#e2e8f2;color:#566784}
+.browser .winbar b{color:#293e5d}
+.address{display:flex;align-items:center;padding:5px 8px;gap:7px;border-bottom:1px solid #e1e6ef;background:#f0f3f8;color:#8493aa;font-size:12px}
+.address span{background:#fff;border:1px solid #dadfea;border-radius:5px;padding:3px 6px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px;color:#334662}
+.page{padding:12px;flex:1;overflow:auto;display:flex;align-items:center;justify-content:center}
+.empty{text-align:center;color:#8390a6;font-size:11px}
+.empty .glyph{font-size:32px;color:#9daec6}
+.appcard{width:100%;max-width:290px;background:white;border-radius:8px;box-shadow:0 2px 10px #233b6620;border:1px solid #e3e8f2;padding:12px;font-size:11px;animation:enter .35s ease}
+.appcard h4{margin:0 0 4px;color:#193e92;font-size:13px}
+.appcard label{display:block;color:#718197;margin:7px 0 2px;font-size:9px}
+.fakeinput{height:19px;border:1px solid #dce3ee;border-radius:4px;background:#f7f9fc}
+.fakebutton{display:block;margin-top:8px;background:#2456d7;color:white;text-align:center;padding:4px;border-radius:4px;font-size:10px}
+.term{grid-column:1/-1;background:#0d1625}
+.term .winbar{background:#25354b}
+.termbar{color:#8aa7c7;font-size:10px;margin-left:auto}
+.termout{font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow:auto;padding:9px 13px;flex:1;white-space:pre-wrap;overflow-wrap:anywhere}
+.termout .prompt{color:#8ab8ff}
+.termout .ok{color:#70e1b5}
+.termout .warn{color:#f4d18a}
+.termout .cmd{color:#f4f7ff;font-weight:650}
+.cursor{display:inline-block;width:7px;height:13px;background:#7de3b8;animation:blink 1s step-end infinite;vertical-align:middle}
+@keyframes blink{50%{opacity:0}}
+@keyframes enter{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.detail{padding:18px 22px 10px;display:grid;grid-template-columns:1fr minmax(205px,.38fr);gap:18px}
+.detail p{margin:0 0 6px;color:#435572;font-size:14px}
+.detail h3{margin:0 0 5px;font-size:15px}
+.note{border-left:3px solid #80a5f2;background:#f4f7fd;padding:9px 12px;font-size:12px;color:#445879;border-radius:0 6px 6px 0}
+.note strong{display:block;color:#314c81;margin-bottom:3px}
+.controls{border-top:1px solid var(--line);display:flex;gap:8px;padding:12px 22px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid #dbe3f0;color:#365078;background:white;padding:8px 12px;border-radius:8px;font-weight:650;font-size:13px}
+.btn:hover{background:#f0f5ff}
+.btn:disabled{opacity:.42;cursor:default}
+.primary{background:#2456d7;border-color:#2456d7;color:white}
+.primary:hover{background:#1745bd}
+.spacer{flex:1}
+.status{font-size:12px;color:var(--muted)}
+.foot{max-width:1510px;margin:0 auto;padding:0 32px 26px;color:#6b7b92;font-size:12px}
+.source-ref{color:#6681b7;font-size:11px;margin-top:7px}
+.copy{border:0;background:transparent;color:#9db7d7;padding:2px;font-size:10px}
+.copy:hover{color:white}
+.step-action{border:0;background:#dce7ff;color:#1746bc;padding:7px 10px;border-radius:7px;font-size:12px;font-weight:700;white-space:nowrap}
+.step-action:disabled{opacity:.55}
+.pulse{animation:enter .3s ease}
+.mobile-nav{display:none}
+.screenlabel{font-size:10px;color:#afbdd0}
+.progress-line{color:#7292b4}
+.kbd{font:10px ui-monospace,monospace;color:#55709b;background:#edf2fa;padding:2px 4px;border-radius:3px} 
+@media(max-width:1000px){.layout{grid-template-columns:205px minmax(0,1fr);padding:0 16px 20px}
+.intro,.top,.foot{padding-left:16px;padding-right:16px}
+.windows{grid-template-rows:216px 190px}
+.detail{grid-template-columns:1fr}
+.stephead h2{font-size:20px}}
+@media(max-width:700px){.layout{grid-template-columns:1fr}
+.rail{display:none}
+.mobile-nav{display:block;width:100%;padding:8px;border:1px solid #cad7ee;border-radius:7px;background:white;color:#27436d;margin-bottom:10px}
+.intro{padding-top:20px;align-items:start;flex-direction:column}
+.crumb{display:none}
+.windows{grid-template-columns:1fr;grid-template-rows:210px 200px 195px}
+.term{grid-column:auto}
+.desktop{padding:10px}
+.detail,.controls,.stephead{padding-left:14px;padding-right:14px}
+.stephead{align-items:flex-start}
+.stephead h2{font-size:19px}
+.top{height:54px}
+.status{display:none}
+.editbody{grid-template-columns:36% 64%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.rail h2.group{margin-top:16px}
+/* Inside the documentation page only the simulator is shown */
+.embedded{background:transparent}
+.embedded .top,.embedded .intro,.embedded .foot,.embedded .rail{display:none}
+.embedded .layout{display:block;padding:0}
+.embedded .mobile-nav{display:block;width:100%;padding:8px;border:1px solid #cad7ee;border-radius:7px;background:white;color:#27436d;margin-bottom:10px}
+.embedded .workspace{box-shadow:none}
+
+</style>
+</head>
+<body>
+<script>if(window.self!==window.top)document.body.classList.add('embedded');</script>
+<header class="top"><div class="brand"><div class="logo">q01</div><span>Developer documentation</span><span class="crumb">/ &nbsp; First project</span></div><span class="tag">Interactive guide</span></header>
+<main>
+<div class="intro"><div><h1>Your first project with Q01SDK.</h1><p>Prepare a project, start the sandbox and work with your local editor. Try the whole flow in the simulated desktop.</p></div><span class="tag">Q01SDK v1.25.0</span></div>
+<div class="layout">
+<aside class="rail"><h2>Guided path</h2><nav id="nav"></nav><div class="track"><div id="progress"></div></div><small id="progressLabel"></small></aside>
+<div>
+<select class="mobile-nav" id="mobileNav" aria-label="Select a step"></select>
+<section class="workspace" aria-label="Simulated desktop">
+<div class="stephead"><div><div class="eyebrow" id="sectionLabel"></div><h2 id="stepTitle"></h2></div><button id="perform" class="step-action">Run</button></div>
+<div class="desktop">
+<div class="deskbar"><strong>◆ Q01 Development Desktop</strong><span id="environment"></span><span>Simulation</span></div>
+<div class="windows">
+<section class="win editor" id="editor"><div class="winbar"><div class="dots"><span></span><span></span><span></span></div><b>Code Editor</b><span>Workspace</span></div><div class="editbody"><div class="tree" id="tree"></div><div class="codebox"><div id="tab" class="tab"></div><pre class="source" id="code"></pre></div></div></section>
+<section class="win browser" id="browser"><div class="winbar"><div class="dots"><span></span><span></span><span></span></div><b>Web Browser</b><span>↻</span></div><div class="address">‹ &nbsp; › &nbsp; ↻ <span id="address">about:blank</span></div><div id="page" class="page"></div></section>
+<section class="win term" id="terminal"><div class="winbar"><div class="dots"><span></span><span></span><span></span></div><b>Terminal</b><span id="termMode" class="termbar">Local shell</span><button class="copy" id="copy" title="Copy the command">Copy command</button></div><div class="termout" id="termout" aria-live="polite"></div></section>
+</div>
+</div>
+<div class="detail"><div><h3 id="instructionTitle"></h3><p id="instruction"></p></div><div class="note"><strong>Keep in mind</strong><span id="note"></span></div></div>
+<div class="controls"><button class="btn" id="prev">← Back</button><button class="btn" id="play">▶ Play</button><button class="btn" id="reset">↻ Restart</button><span class="spacer"></span><span class="status" id="status"></span><button class="btn primary" id="next">Next →</button></div>
+</section>
+</div>
+</div>
+</main>
+<footer class="foot">Simulation with simplified output: no real connection is made. Names, folders and ports are examples.</footer>
+<script>
+const treeBase=`▾ q01sdk/
+  ▾ msdemo-1a2b3c4d/
+    ▾ dkdemo/
+      devspace.yaml
+      ▾ src/
+        index.php
+        README.md`;
+const treeTemplate=treeBase.replace('▾ src/\n','▾ src/\n        ▾ .q01-develop/\n          devspace.yaml\n');
+const treeHook=treeTemplate.replace('        index.php','        index.php\n        post-okteto.sh');
+const dashboardSource=title=>`<?php
+$title = "${title}";
+?>
+<main class="demo-dashboard">
+  <h4><?= htmlspecialchars($title) ?></h4>
+  <p class="ready-label">● Environment active</p>
+  <div class="demo-metrics">
+    <div>Sandbox<br><b>Ready</b></div>
+    <div>Live sync<br><b>Active</b></div>
+  </div>
+</main>
+<style>
+.demo-dashboard { width:100%; max-width:290px;
+  padding:12px; background:white;
+  border:1px solid #e3e8f2; border-radius:8px;
+  box-shadow:0 2px 10px #233b6620;
+  font:11px/1.5 system-ui,sans-serif; color:#21314d; }
+.demo-dashboard h4 { margin:0; color:#193e92; font-size:13px; }
+.demo-dashboard .ready-label { color:#12815c;
+  font-weight:700; margin:5px 0; }
+.demo-metrics { display:grid; grid-template-columns:1fr 1fr;
+  gap:6px; margin-top:8px; }
+.demo-metrics div { padding:7px; border-radius:5px;
+  background:#eff4ff; }
+.demo-metrics div + div { background:#e9f8f2; }
+</style>`;
+const initialSource=dashboardSource('Dashboard · Q01');
+const editedSource=dashboardSource('Dashboard 👏 Q01');
+function dashboardMarkup(source){const title=source.match(/\$title = "([^"]*)";/)[1];return source.replace(/^<\?php[\s\S]*?\?>\s*/,'').replace('<?= htmlspecialchars($title) ?>',esc(title));}
+
+const APP_URL='http://localhost:30001';
+// on: sandbox running at the end of the step; remote: the terminal is the pod shell
+const steps=[
+{title:'Before you start',part:'Access and setup',focus:'browser',action:'Check prerequisites',command:'q01sdk --version',logs:['v1.25.0'],instruction:'Accept the invitation to the platform, set your password and install Q01SDK by following CLI → Setup. Connect the VPN before you start the sandbox.',note:'You do not need to install the application runtime on your computer: the code runs in the cluster.',view:'welcome',address:'CLI / Setup',tab:'Welcome',code:'Open the terminal on your computer.\nThe application runtime is not\nneeded locally.',tree:'▸ Home/\n  .q01sdk/     (configuration)\n  q01sdk/      (workspace)'},
+{title:'Prepare the project',part:'Developer',focus:'terminal',action:'Run developer',command:'q01sdk dv',logs:['? Choose a Tenant: demo','? Use this directory: y','? Choose Action for Docker: Init job','? Choose a Microservice: msdemo','? Scegli la feature su cui lavorare: inserisci un codice a mano','? Issue: TEST-1','? Are you sure to proceed: y','✓ Feature branch created','✓ Repository cloned into src/','✓ DevSpace file generated','Open folder ~/q01sdk/msdemo-1a2b3c4d/dkdemo in your IDE','Run q01sdk up'],instruction:'Run dv (short for developer), then choose the tenant, Init job and the microservice. Select “inserisci un codice a mano” to type the issue code yourself: it becomes part of the name of your branch.',note:'Init job recreates the local folder. To resume existing work, use Continue job instead, and commit and push your changes first.',tab:'Workspace',code:'// Repository ready\n// Branch: feature/TEST-1_…',tree:treeBase},
+{title:'Open the project in your editor',part:'Local workspace',focus:'editor',action:'Open folder',command:'cd ~/q01sdk/msdemo-1a2b3c4d/dkdemo',logs:['$ ls','devspace.yaml  src/'],instruction:'Open the container folder in your IDE. It contains src/, the Git repository with the source code, and devspace.yaml, which is generated by Q01SDK. Run the SDK commands from this folder.',note:'The generated devspace.yaml can contain the credentials of the environment: do not share it or copy it into src/.',tab:'src/index.php',code:initialSource,tree:treeBase},
+{title:'Start the sandbox',part:'Up',focus:'terminal',action:'Run up',command:'q01sdk up',pending:'Starting sandbox…',logs:['? Choose a reference environment: sandbox','Deploying development container…','✓ Pod ready','Port forwarding: 30001 → 8080','Sync started: ./src → /var/www/html','✓ Initial sync completed','root@dev-pod:/var/www/html#'],instruction:'From the container folder run up and select sandbox (called dev on some tenants). Q01SDK starts the remote container, opens the port forwarding, syncs the source code and finally opens a shell in the pod.',note:'When you see the root@dev-pod prompt you are in the remote shell, not on your computer. Git and the editor stay local.',view:'dashboard',address:APP_URL,tab:'src/index.php',code:initialSource,tree:treeBase,on:true,remote:true},
+{title:'Check the application in the browser',part:'Port forwarding',focus:'browser',action:'Open localhost',logs:['✓ Port forwarding active','✓ Browser → localhost:30001 → pod:8080'],instruction:'Read the published port in the terminal and open it in your browser. In this example local port 30001 is forwarded to port 8080 of the container.',note:'Port numbers change with the project: use the one shown in your output. The sandbox isolates the runtime, but the connected data services can be shared.',view:'dashboard',address:APP_URL,tab:'src/index.php',code:initialSource,tree:treeBase,on:true,remote:true},
+{title:'Edit the code and see the result',part:'Live sync',focus:'editor',action:'Save the change',saving:'Change saved · syncing…',logs:['✓ File saved in the local editor','sync  src/index.php → /var/www/html/index.php','✓ Change synced','↻ Browser refreshed'],instruction:'In the local editor change $title from “Dashboard · Q01” to “Dashboard 👏 Q01” and save. The change is sent to the remote container: you do not need a new deploy for every save.',note:'If the project has no hot reload, refresh the page yourself. Use the remote shell for runtime commands, not for Git.',view:'dashboard-edited',address:APP_URL,tab:'src/index.php',code:editedSource,tree:treeBase,on:true,remote:true},
+{title:'Save and share your work',part:'Local Git',focus:'terminal',action:'Check the branch',command:'git -C src status',logs:['On branch feature/TEST-1_…','Changes not staged for commit:','        modified:   index.php'],instruction:'Open a second terminal on your computer, or use the IDE. Review the changes, commit them and push your feature branch, then follow the rules of your team for the merge request.',note:'up and down never commit, merge or release your code.',view:'dashboard-edited',address:APP_URL,tab:'src/index.php',code:editedSource,tree:treeBase,on:true},
+{title:'Stop the sandbox',part:'Down',focus:'terminal',action:'Run down',command:'q01sdk down',pending:'Stopping sandbox…',logs:['✓ Developer container stopped','✓ Port forwarding closed','The local repository is still available.','To start again: q01sdk up'],instruction:'Leave the remote shell with Ctrl+C and exit, go back to the container folder on your computer and run down. Run up again whenever you need the sandbox.',note:'Files created only inside the pod can be lost: keep everything you need in src/.',tab:'src/index.php',code:editedSource,tree:treeBase},
+{advanced:true,title:'Customize DevSpace',part:'Configuration',focus:'editor',action:'Show YAML',logs:['✓ Project template found','src/.q01-develop/devspace.yaml','The template is applied at the next q01sdk up.'],instruction:'The devspace.yaml in the container folder is generated again at every dv, so do not edit it. Create src/.q01-develop/devspace.yaml in the repository: there you can customize every option of the dev section, not only the ports and sync of this example. Q01SDK merges it at every up.',note:'Choose local ports that are still free: 30001 is already used by the application. Never write secrets in this file, because it is committed.',tab:'src/.q01-develop/devspace.yaml',code:`version: v2beta1
+definition:
+  dev:
+    ports:
+      - port: 30003:3306
+      - port: 30004:50000
+    sync:
+      - excludePaths:
+          - test-data/`,tree:treeTemplate},
+{advanced:true,title:'Automate the startup',part:'Startup hook',focus:'editor',action:'Show hook',logs:['✓ post-okteto.sh found in the root of the repository','It runs in the pod when the sandbox starts.'],instruction:'Create src/post-okteto.sh to run commands in the pod every time the sandbox starts, for example to install the dependencies.',note:'Keep bash as the last line: the script replaces the default terminal command, so without it the remote shell closes.',tab:'src/post-okteto.sh',code:`#!/bin/sh
+
+# Commands to run at every startup
+composer install
+
+# Keep the remote shell open
+bash`,tree:treeHook}
+];
+const baseCount=steps.filter(s=>!s.advanced).length;
+
+let index=0,played=false,playing=false,timer=null,typeTimer=null;
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const counter=()=>steps[index].advanced?'Advanced '+(index-baseCount+1)+' / '+(steps.length-baseCount):'Step '+(index+1)+' / '+baseCount;
+function renderPage(view){
+  if(view==='dashboard'||view==='dashboard-edited'){$('page').innerHTML=dashboardMarkup(view==='dashboard'?initialSource:editedSource);return}
+  $('page').innerHTML=view==='welcome'?'<div class="appcard"><h4>Welcome to Q01</h4>Your developer account<label>CLI / Setup</label><div class="fakebutton">Install Q01SDK</div></div>':'<div class="empty"><div class="glyph">▱</div>No application open.</div>';
+}
+function renderEnvironment(on,label){$('environment').innerHTML='<span class="live'+(on?' on':'')+'"></span> '+(label||(on?'Sandbox active':'Sandbox inactive'))}
+function renderResult(s){
+  $('address').textContent=s.address||'about:blank';
+  renderPage(s.view);
+  renderEnvironment(s.on);
+  $('termMode').textContent=s.remote?'Remote shell / sync log':'Local shell';
+}
+function showTerminal(lines,animate,done){
+  clearInterval(typeTimer);
+  const s=steps[index],out=$('termout');
+  out.innerHTML=s.command?'<span class="prompt">developer@local $ </span><span class="cmd">'+esc(s.command)+'</span>\n':'';
+  let n=0;
+  const add=()=>{
+    if(n>=lines.length){clearInterval(typeTimer);out.insertAdjacentHTML('beforeend','<span class="cursor"></span>');if(done)done();return}
+    const l=lines[n++];
+    out.insertAdjacentHTML('beforeend','<div class="'+(l.startsWith('✓')?'ok':l.startsWith('?')?'warn':'')+'">'+esc(l)+'</div>');
+    out.scrollTop=out.scrollHeight;
+  };
+  if(animate)typeTimer=setInterval(add,Math.max(80,Math.min(260,2600/(lines.length||1))));
+  else add();
+}
+function setStep(i){
+  clearInterval(typeTimer);clearTimeout(timer);
+  index=Math.max(0,Math.min(steps.length-1,i));played=false;
+  const s=steps[index],before=steps[Math.max(0,index-1)];
+  $('sectionLabel').textContent=(s.advanced?'Advanced · ':'')+s.part;
+  $('stepTitle').textContent=$('instructionTitle').textContent=s.title;
+  $('instruction').textContent=s.instruction;
+  $('note').textContent=s.note;
+  $('perform').textContent=s.action;$('perform').disabled=false;
+  $('prev').disabled=index===0;$('next').disabled=index===steps.length-1;
+  $('next').textContent=index===baseCount-1?'Advanced →':'Next →';
+  $('copy').style.visibility=s.command?'visible':'hidden';$('copy').textContent='Copy command';
+  $('tree').textContent=before.tree;$('tab').textContent=before.tab;
+  $('code').textContent=index===1?'// Waiting for the developer command':before.code;
+  renderResult(before);
+  if(!s.remote)$('termMode').textContent='Local shell';
+  for(const id of ['editor','browser','terminal'])$(id).classList.toggle('focus',id===s.focus);
+  $('nav').innerHTML=steps.map((x,j)=>(j===baseCount?'<h2 class="group">Advanced (optional)</h2>':'')+'<button data-step="'+j+'" class="'+(j===index?'active':j<index?'done':'')+'"><span class="num">'+(j<index?'✓':j+1)+'</span>'+esc(x.title)+'</button>').join('');
+  $('mobileNav').value=index;
+  $('progress').style.width=Math.min(100,(index+1)/baseCount*100)+'%';
+  $('progressLabel').textContent=$('status').textContent=counter();
+  showTerminal([],false);
+  if(playing){perform();schedule()}
+}
+function perform(){
+  if(played)return;played=true;
+  const s=steps[index];
+  $('perform').disabled=true;$('perform').textContent='Running…';
+  $('tree').textContent=s.tree;$('tab').textContent=s.tab;$('code').textContent=s.code;
+  if(s.pending)renderEnvironment(false,s.pending);
+  if(s.pending&&s.on)$('page').innerHTML='<div class="empty">Connecting…<br>Waiting for the sync to complete</div>';
+  if(s.saving)$('status').textContent=s.saving;
+  showTerminal(s.logs,true,()=>{renderResult(s);$('perform').textContent='✓ Done';$('status').textContent=counter()});
+}
+function schedule(){
+  clearTimeout(timer);
+  if(playing)timer=setTimeout(()=>{if(index===baseCount-1||index===steps.length-1)togglePlay(false);else setStep(index+1)},10000);
+}
+function togglePlay(v){playing=v;$('play').textContent=playing?'Ⅱ Pause':'▶ Play';if(playing){perform();schedule()}else clearTimeout(timer)}
+function goTo(i){togglePlay(false);setStep(i)}
+const option=(s,i)=>'<option value="'+i+'">'+(i+1)+'. '+esc(s.title)+'</option>';
+$('mobileNav').innerHTML=steps.slice(0,baseCount).map(option).join('')+'<optgroup label="Advanced (optional)">'+steps.slice(baseCount).map((s,i)=>option(s,i+baseCount)).join('')+'</optgroup>';
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-step]');if(b)goTo(Number(b.dataset.step))});
+$('mobileNav').onchange=e=>goTo(Number(e.target.value));
+$('perform').onclick=perform;
+$('next').onclick=()=>goTo(index+1);
+$('prev').onclick=()=>goTo(index-1);
+$('reset').onclick=()=>goTo(0);
+$('play').onclick=()=>togglePlay(!playing);
+$('copy').onclick=async()=>{
+  const c=steps[index].command;if(!c)return;
+  try{await navigator.clipboard.writeText(c);$('copy').textContent='Copied ✓'}
+  catch{$('copy').textContent='Select it in the terminal'}
+};
+setStep(0);
+</script>
+</body>
+</html>
